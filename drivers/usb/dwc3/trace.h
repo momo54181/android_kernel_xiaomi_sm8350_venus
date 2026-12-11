@@ -331,6 +331,23 @@ DEFINE_EVENT(dwc3_log_ep, dwc3_gadget_ep_disable,
 	TP_ARGS(dep)
 );
 
+DECLARE_EVENT_CLASS(dwc3_log_set_prtcap,
+	TP_PROTO(u32 mode),
+	TP_ARGS(mode),
+	TP_STRUCT__entry(
+		__field(u32, mode)
+	),
+	TP_fast_assign(
+		__entry->mode = mode;
+	),
+	TP_printk("mode %s", dwc3_mode_string(__entry->mode))
+);
+
+DEFINE_EVENT(dwc3_log_set_prtcap, dwc3_set_prtcap,
+	TP_PROTO(u32 mode),
+	TP_ARGS(mode)
+);
+
 #endif /* __DWC3_TRACE_H */
 
 /* this part has to be here */
